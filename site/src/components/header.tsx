@@ -5,7 +5,7 @@ import { MobileMenu } from "./mobile-menu";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-counter/95 text-paper backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-counter text-paper">
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href="/" className="flex shrink-0 items-center" aria-label="Kubin Automotive Service, home">
           <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} priority className="h-10 w-auto lg:h-12" />
