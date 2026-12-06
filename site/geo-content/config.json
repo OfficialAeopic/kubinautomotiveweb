@@ -1,0 +1,92 @@
+{
+  "_comment": "GEO site config for /geo-blog and /new-geo-project. The project repo root for GEO purposes = this site/ folder (it contains geo-content/). All paths are relative to site/. Written 2026-12-06 for the v2 redesign (branch redesign-v2, STAGING ONLY). Structure mirrors the reference (Aeopic) and the client GEO configs; every value is Kubin's own.",
+  "project": "kubin-automotive",
+  "displayName": "Kubin Automotive Service",
+  "domain": "https://www.kubinautomotive.com",
+  "entity": "Aeopic LLC (client: Kubin Automotive Service)",
+  "isReference": false,
+
+  "contentSystem": "velite-mdx",
+  "blogDir": "src/content/blog",
+  "blogDirEs": null,
+  "frontmatter": {
+    "_note": "Schema is velite.config.ts (collection 'blog', pattern blog/**/*.mdx). The build runs velite --strict, so unknown fields or a bad category fail the build. FAQ goes in the frontmatter faq array: the post page renders it under 'Common questions' and emits FAQPage JSON-LD, so do NOT repeat the FAQ in the body.",
+    "fields": ["title", "description", "date", "category", "author", "tags", "featured", "image", "draft", "faq"],
+    "required": ["title", "description", "date", "category"],
+    "optional": ["author", "tags", "featured", "image", "draft", "faq"],
+    "limits": { "title": 100, "description": 200 },
+    "categoryEnum": ["seasonal", "warning-signs", "maintenance", "local", "shop-news"],
+    "faqShape": "faq: [{ question: string, answer: string }]",
+    "authors": ["Kubin Automotive Service"],
+    "defaultAuthor": "Kubin Automotive Service",
+    "_authorsNote": "Omit the field; the schema default applies. Never byline Kolton, Kent or any person without their written okay.",
+    "dateFormat": "ISO datetime, e.g. 2026-12-07T13:30:00Z, so same-day posts sort predictably",
+    "imageRule": "Omit image. Posts are typographic. Never an AI image of people, and never a stock or generated photo presented as Kubin's shop.",
+    "noImageUnlessReal": true,
+    "exampleFrontmatter": "src/content/blog/slow-to-start-cold-morning-bryan.mdx",
+    "mdxComponents": "src/components/mdx/mdx-content.tsx (server-rendered; standard markdown, GFM tables, internal links)"
+  },
+
+  "dataSources": {
+    "locations": "src/lib/areas.ts",
+    "locationGetter": "getArea(\"<slug>\")",
+    "locationFields": "name, kicker, headline, intro[], getting{title,body}, who[{title,body}], note",
+    "services": "src/lib/services.ts",
+    "serviceGetter": "getService(\"<slug>\")",
+    "serviceFields": "name, short, headline, lede, body[], items[], signs[], aside",
+    "symptoms": "src/lib/complaints.ts (the home-page repair order: what the customer states -> what the shop looks at)",
+    "brandConstants": "src/lib/site.ts",
+    "clientContext": "../../../../marketing-agent/clients/kubin-automotive/CONTEXT.md (brand voice + hard claim rules; outside the repo)",
+    "weeklyGamePlans": "../../../../marketing-agent/clients/kubin-automotive/game-plans/ (blog topics follow the week's theme)",
+    "about": "src/app/about",
+    "industriesDir": null,
+    "servicesDir": "src/app/services"
+  },
+
+  "internalLinks": {
+    "service": "/services/{slug}",
+    "location": "/service-area/{slug}",
+    "locationHub": "/service-area",
+    "blog": "/blog/{slug}",
+    "blogCategory": "/blog/category/{category}",
+    "estimates": "/estimates",
+    "contact": "/contact",
+    "about": "/about",
+    "industry": null,
+    "_note": "Service slugs: oil-change, brakes, engine, ac-heating, transmission, suspension, electrical, preventive. Location slugs: bryan, college-station. Verify every link exists in sitemap.xml before publishing. Never link a draft post."
+  },
+
+  "brand": {
+    "positioning": "Family-owned general automotive repair and maintenance at 3515 S College Ave, Bryan, TX, since 1978. Three generations: Frankie and Emma Kubin (founders), Kent, Kolton (runs it today).",
+    "rule": "Fix what needs fixing, charge a fair price, never oversell.",
+    "process": "We inspect first, explain what we found and what it will cost, and you approve before any work begins.",
+    "phone": "(979) 779-7484",
+    "hours": "Monday to Friday, 7:30am to 5:30pm. Closed Saturday and Sunday. Walk-ins welcome.",
+    "cta": "The CTA is the phone and walking in. /contact is the secondary CTA.",
+    "tone": "Honest, warm, plain words, the way it would be explained at the counter. Not corporate, not franchise-polished. No hype.",
+    "years": "Say 'since 1978'. Do not compute a number of years in copy.",
+    "pricing": "No prices are published. NEVER state or estimate a price, a range, a labor rate or a diagnostic fee.",
+    "caseStudies": [],
+    "doNotClaim": [
+      "tire work of any kind (Kubin does not do it)",
+      "any warranty length or terms, any financing, any free test/inspection/check, any discount or coupon",
+      "turnaround times, same-day service, appointment availability, shuttle, loaner, pickup or towing",
+      "ASE, EPA 609, TACL or any other certification or license (unconfirmed)",
+      "review counts, star ratings, quoted reviews or testimonials (none are verified)",
+      "customer counts ('thousands of drivers'), 'best', '#1', award claims",
+      "weather forecasts or 'it will freeze this week' claims; no statistics without a primary source",
+      "'Gig 'em', Texas A&M logos/marks, or any implied university affiliation; say 'students', 'the university', 'Aggieland' sparingly",
+      "names of people in the photos; a parent texting/update/remote-approval system",
+      "a diagnosis: posts are general guidance and say so"
+    ]
+  },
+
+  "geoGoal": "Earn citations in AI answer engines (ChatGPT/SearchGPT, Perplexity, Google AI Overviews, Gemini) AND rank in local search for auto repair in Bryan and College Station, TX.",
+
+  "publish": {
+    "gitBranch": "redesign-v2",
+    "reviewRequired": true,
+    "status": "STAGING ONLY. This branch is a redesign preview. Do not merge to main and do not publish posts to kubinautomotive.com until Sam approves the redesign and the cutover.",
+    "vercelProject": "kubinautomotiveweb (aeopic team, prj_fS1tlP1CTFhBoeiBCcpmqug1ZMQV; repo OfficialAeopic/kubinautomotiveweb; root directory site; production branch main = the current live static site)"
+  }
+}

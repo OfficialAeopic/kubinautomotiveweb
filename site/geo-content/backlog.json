@@ -1,0 +1,31 @@
+{
+  "_comment": "GEO content matrix backlog for Kubin Automotive Service. Read + updated by /geo-blog. After a post goes live, append its slug to publishedSlugs. The two December 2026 drafts live in src/content/blog on the redesign-v2 staging branch and are NOT published. Cities are exactly what the live site names; do not add a city without Sam/Kolton confirming it.",
+  "pilotCity": "bryan",
+  "publishedSlugs": [],
+  "stagedDrafts": [
+    "slow-to-start-cold-morning-bryan",
+    "belts-hoses-christmas-drive-checklist-bryan-college-station"
+  ],
+  "velocity": { "perWeekMax": 2, "batchDefault": 2, "_note": "Two posts a week, tied to the weekly game plan theme (/gameplan-flow)." },
+  "cities": [
+    { "slug": "bryan", "name": "Bryan", "hook": "Home. Shop is at 3515 S College Ave, same address since 1978. Not a franchise; multi-generation customer families." },
+    { "slug": "college-station", "name": "College Station", "hook": "Next door, down College Avenue toward Northgate and the university. Students, parents of students, faculty and staff. No university marks." }
+  ],
+  "citiesToConfirm": [
+    { "name": "Brazos Valley (regional)", "note": "Named on the live site as a region, not a city page. Confirm before building any town page (e.g. Hearne, Navasota, Caldwell)." }
+  ],
+  "services": ["oil-change", "brakes", "engine", "ac-heating", "transmission", "suspension", "electrical", "preventive"],
+  "industries": [],
+  "formats": [
+    { "key": "warning-sign", "titlePattern": "[Symptom]? What [City] Drivers Should Notice", "category": "warning-signs", "priority": 1 },
+    { "key": "seasonal-checklist", "titlePattern": "[Season/Event] Car Checklist for [City]", "category": "seasonal", "priority": 1 },
+    { "key": "what-to-tell-the-shop", "titlePattern": "How to Describe [Problem] to a Mechanic", "category": "warning-signs", "priority": 2 },
+    { "key": "maintenance-explainer", "titlePattern": "What a [Service] Covers and When to Ask for One", "category": "maintenance", "priority": 2 },
+    { "key": "local-driver", "titlePattern": "[Audience] in [City]: [Car-care topic]", "category": "local", "priority": 3 }
+  ],
+  "pilotGate": {
+    "status": "pending",
+    "pilotCity": "bryan",
+    "note": "Nothing publishes until Sam approves the redesign staging and the two drafts. After that, two posts per week from the game plan."
+  }
+}
