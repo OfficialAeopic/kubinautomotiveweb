@@ -6,3 +6,5 @@
 - Noindex: every deploy is noindex unless `NEXT_PUBLIC_DEPLOY_ENV=production`.
 - The service request form sends nothing. There is no API route for it.
 - Local: `cd site && npm install && npm run dev` (port 3085).
+
+- Preview URL (Vercel login required, then the staging password): https://kubinautomotiveweb-git-redesign-v2-aeopic.vercel.app
