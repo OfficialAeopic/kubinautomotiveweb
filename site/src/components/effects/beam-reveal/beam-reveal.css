@@ -1,0 +1,188 @@
+/* Beam reveal: a dark scene lit by two headlight beams. Colours through CSS variables. */
+@property --br-on {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.fx-br {
+  --br-dark: var(--fx-surface, #0d1b2a);
+  --br-beam-rgb: 255 236 178; /* warm lamp light */
+  --br-dim: 0.14; /* how visible lit text is before the lamps come on */
+  --br-img-dim: 0.22; /* brightness of lit pictures before the lamps come on */
+  --br-gain: 1.45;
+  --br-spread: 1.3;
+  --br-steer: 0;
+  --br-px: 50%;
+  --br-py: 40%;
+  --br-on: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--br-dark);
+}
+.fx-br[data-high] {
+  --br-gain: 2.1;
+  --br-spread: 1.75;
+}
+.fx-br__content {
+  position: relative;
+  z-index: 1;
+}
+.fx-br__light {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--br-on);
+}
+/* Each beam is a cone that starts at a lamp on the bottom edge and opens upward. */
+.fx-br__beam {
+  --o: 26%; /* where the lamp sits along the bottom edge */
+  --tilt: 0deg;
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--o) - 90%);
+  width: 180%;
+  height: 175%;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--tilt) + var(--br-steer) * 9deg));
+  background: conic-gradient(
+    from calc(-19deg * var(--br-spread)) at 50% 100%,
+    transparent 0deg,
+    rgb(var(--br-beam-rgb) / calc(0.1 * var(--br-gain))) calc(6deg * var(--br-spread)),
+    rgb(var(--br-beam-rgb) / calc(0.34 * var(--br-gain))) calc(15deg * var(--br-spread)),
+    rgb(var(--br-beam-rgb) / calc(0.42 * var(--br-gain))) calc(19deg * var(--br-spread)),
+    rgb(var(--br-beam-rgb) / calc(0.34 * var(--br-gain))) calc(23deg * var(--br-spread)),
+    rgb(var(--br-beam-rgb) / calc(0.1 * var(--br-gain))) calc(32deg * var(--br-spread)),
+    transparent calc(38deg * var(--br-spread))
+  );
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.75) 30%, rgb(0 0 0 / 0.3) 62%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.75) 30%, rgb(0 0 0 / 0.3) 62%, transparent 92%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.fx-br__beam--l {
+  --o: var(--br-lamp-l, 24%);
+  --tilt: var(--br-tilt-l, 7deg);
+}
+.fx-br__beam--r {
+  --o: var(--br-lamp-r, 62%);
+  --tilt: var(--br-tilt-r, 13deg);
+}
+/* The lamps themselves: two glowing half discs on the bottom edge. */
+.fx-br__light::before,
+.fx-br__light::after {
+  content: "";
+  position: absolute;
+  bottom: -2.6rem;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin-left: -2.6rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 22%, rgb(var(--br-beam-rgb)) 36%, rgb(var(--br-beam-rgb) / 0.35) 58%, transparent 72%);
+  box-shadow: 0 0 5rem 1.6rem rgb(var(--br-beam-rgb) / calc(0.3 * var(--br-gain)));
+}
+.fx-br__light::before {
+  left: var(--br-lamp-l, 24%);
+}
+.fx-br__light::after {
+  left: var(--br-lamp-r, 62%);
+}
+/* A soft pool of light on the "ground" where the beams land. */
+.fx-br__floor {
+  position: absolute;
+  inset: auto -10% -30% -10%;
+  height: 60%;
+  background: radial-gradient(70% 100% at 43% 100%, rgb(var(--br-beam-rgb) / calc(0.26 * var(--br-gain))), transparent 70%);
+  mix-blend-mode: screen;
+}
+/* The hot spot that follows a mouse. Off until the pointer is over the scene. */
+.fx-br__spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(22rem 16rem at var(--br-px) var(--br-py), rgb(var(--br-beam-rgb) / calc(0.13 * var(--br-gain))), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.fx-br[data-steering] .fx-br__spot {
+  opacity: 1;
+}
+/* Things the light reveals. They end fully visible. */
+.fx-br .fx-br-lit {
+  opacity: calc(var(--br-dim) + (1 - var(--br-dim)) * var(--br-on));
+}
+.fx-br .fx-br-lit-img {
+  filter: brightness(calc(var(--br-img-dim) + (1 - var(--br-img-dim)) * var(--br-on)));
+}
+/* The optional high-beam switch. Position and colours are the caller's. */
+.fx-br__high {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+}
+.fx-br__lamp {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.fx-br__high[aria-pressed="true"] .fx-br__lamp {
+  background: rgb(var(--br-beam-rgb));
+  box-shadow: 0 0 0.9em rgb(var(--br-beam-rgb) / 0.9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Lamps flicker on once. Ends at 1 and stays there. */
+  @keyframes fx-br-ignite {
+    0% { --br-on: 0; }
+    10% { --br-on: 0.55; }
+    15% { --br-on: 0.12; }
+    24% { --br-on: 0.75; }
+    29% { --br-on: 0.4; }
+    52% { --br-on: 1; }
+    100% { --br-on: 1; }
+  }
+  .fx-br {
+    animation: fx-br-ignite 1.7s linear 0.15s both;
+  }
+  /* No mouse: the beams sway slowly by themselves. */
+  @media (hover: none) {
+    @keyframes fx-br-sway {
+      from { --br-steer: -0.45; }
+      to { --br-steer: 0.45; }
+    }
+    .fx-br__beam {
+      transition: none;
+    }
+    .fx-br__light {
+      animation: fx-br-sway 7s ease-in-out infinite alternate;
+    }
+  }
+}
+@property --br-steer {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-br__beam {
+    transition: none;
+  }
+}
+/* Narrow, tall scenes: keep the light from washing out the whole column. */
+@media (max-width: 640px) {
+  .fx-br {
+    --br-gain: 0.85;
+    --br-spread: 0.9;
+  }
+  .fx-br[data-high] {
+    --br-gain: 1.4;
+    --br-spread: 1.3;
+  }
+}
