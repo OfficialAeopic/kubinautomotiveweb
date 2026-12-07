@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Instrument_Sans, Courier_Prime, Caveat } from "next/font/google";
+import { Bricolage_Grotesque, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CallBar } from "@/components/call-bar";
 import { IS_PRODUCTION_SITE, SITE } from "@/lib/site";
 
-const shoulders = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-shoulders", display: "swap", adjustFontFallback: false });
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const courier = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-courier", display: "swap" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-caveat", display: "swap" });
+// One variable family for display and text (its width axis does the condensed headlines), one mono for labels.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
+const martian = Martian_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-martian", display: "swap" });
 
 // No layout-level canonical: every page sets its own (GEO lesson from the reference site).
 export const metadata: Metadata = {
@@ -31,11 +30,11 @@ export const viewport: Viewport = { themeColor: "#0d1b2a", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${shoulders.variable} ${instrument.variable} ${courier.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${martian.variable}`}>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-counter"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:border-2 focus:border-ink focus:bg-bollard focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
         >
           Skip to content
         </a>

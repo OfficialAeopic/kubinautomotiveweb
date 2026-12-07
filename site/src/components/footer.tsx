@@ -6,20 +6,20 @@ import { OpenNow } from "./open-now";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-counter text-silver">
+    <footer className="on-dark border-t-2 border-ink bg-night text-silver">
       <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div>
           <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} className="h-14 w-auto" />
-          <p className="pen mt-5 max-w-xs text-[1.6rem] !text-gold-light">{SITE.rule}</p>
+          <p className="mt-5 max-w-xs font-display text-[1.5rem] font-extrabold leading-[1.05] tracking-tight text-white [font-stretch:80%]">{SITE.rule}</p>
           <p className="mt-4 text-sm">Family owned and operated on South College Avenue since {SITE.founded}.</p>
         </div>
 
         <div>
-          <h2 className="label text-gold">Services</h2>
+          <h2 className="tag text-bollard">Services</h2>
           <ul className="mt-4 space-y-2">
             {SERVICES.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="hover:text-gold-light">
+                <Link href={`/services/${s.slug}`} className="hover:text-white">
                   {s.name}
                 </Link>
               </li>
@@ -28,7 +28,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="label text-gold">The shop</h2>
+          <h2 className="tag text-bollard">The shop</h2>
           <ul className="mt-4 space-y-2">
             {[
               ["/about", "Our story"],
@@ -42,7 +42,7 @@ export function Footer() {
               ["/contact", "Request service"],
             ].map(([href, label]) => (
               <li key={href}>
-                <Link href={href} className="hover:text-gold-light">
+                <Link href={href} className="hover:text-white">
                   {label}
                 </Link>
               </li>
@@ -51,12 +51,12 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="label text-gold">Come by or call</h2>
+          <h2 className="tag text-bollard">Come by or call</h2>
           <address className="mt-4 space-y-3 not-italic">
-            <a href={SITE.phoneHref} className="display block text-[2.4rem] text-gold hover:text-gold-light">
+            <a href={SITE.phoneHref} className="block font-display text-[2.1rem] font-extrabold leading-none tracking-tight text-gold hover:text-gold-light [font-stretch:80%]">
               {SITE.phone}
             </a>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-gold-light">
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
               {SITE.street}
               <br />
               {SITE.city}, {SITE.state} {SITE.zip}
@@ -66,14 +66,14 @@ export function Footer() {
               <br />
               {SITE.weekend}
             </p>
-            <OpenNow className="text-paper" />
+            <OpenNow className="text-white" />
             <p>
-              <a href={`mailto:${SITE.email}`} className="break-all hover:text-gold-light">
+              <a href={`mailto:${SITE.email}`} className="break-all hover:text-white">
                 {SITE.email}
               </a>
             </p>
             <p>
-              <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">
+              <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 Facebook
               </a>
             </p>
@@ -87,7 +87,7 @@ export function Footer() {
           </p>
           <p>
             Website by{" "}
-            <a href="https://aeopic.com" target="_blank" rel="noopener noreferrer" className="hover:text-gold-light">
+            <a href="https://aeopic.com" target="_blank" rel="noopener noreferrer" className="hover:text-white">
               Aeopic
             </a>
           </p>

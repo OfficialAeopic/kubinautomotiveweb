@@ -1,0 +1,29 @@
+.fx-dr-root {
+  position: relative;
+  overflow: hidden;
+}
+/* Until the reveal runs, the picture is held back. If scripting never arrives, it simply
+   appears after a moment; under reduced motion it is there from the start. */
+.fx-dr-root[data-state="waiting"] :where(img, picture, video) {
+  opacity: 0;
+  animation: fx-dr-show 1ms linear 2600ms forwards;
+}
+.fx-dr-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+@keyframes fx-dr-show {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .fx-dr-root[data-state="waiting"] :where(img, picture, video) {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -36,8 +36,8 @@ export function OpenNow({ className = "" }: { className?: string }) {
   }, []);
 
   return (
-    <span className={`label inline-flex items-center gap-2 ${className}`}>
-      <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${s?.open ? "bg-emerald-400" : "bg-gold"}`} />
+    <span className={`tag inline-flex items-center gap-2 ${className}`}>
+      <span aria-hidden className={`inline-block h-2.5 w-2.5 rounded-full ${s?.open ? "bg-emerald-500" : "bg-bollard"} border border-current`} />
       {s ? `Regular hours: ${s.text}` : "Mon to Fri 7:30am to 5:30pm"}
     </span>
   );

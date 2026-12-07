@@ -20,12 +20,12 @@ export default function BlogIndex() {
     <>
       <JsonLd data={breadcrumbs([{ name: "Shop Notes", path: "/blog" }])} />
       <PageHead
-        form="Shop notes · Pinned by the register"
+        form="Shop notes · From the shop"
         title="Plain talk about your car"
         lede="What to notice, what it could mean and what to tell a shop. Written the way we would explain it at the counter."
         crumbs={[{ name: "Shop Notes" }]}
       />
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap py-16 lg:py-24">
           <nav aria-label="Categories" className="flex flex-wrap gap-2">
             <span className="chip !cursor-default" aria-current="page" aria-pressed="true">
@@ -50,11 +50,11 @@ export default function BlogIndex() {
                 {rest.map((p) => (
                   <PostCard key={p.slug} post={p} />
                 ))}
-                <div className="border-2 border-dashed border-rule p-6">
-                  <p className="label text-stamp">Subscribe</p>
+                <div className="border-2 border-dashed border-ink/25 p-6">
+                  <p className="tag text-sign">Subscribe</p>
                   <p className="mt-2">
                     New notes are added to the{" "}
-                    <a href="/rss.xml" className="link-pen">
+                    <a href="/rss.xml" className="link">
                       RSS feed
                     </a>
                     .

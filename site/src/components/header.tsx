@@ -3,21 +3,18 @@ import Link from "next/link";
 import { NAV, SITE } from "@/lib/site";
 import { MobileMenu } from "./mobile-menu";
 
+/** The logo is gold and only works on dark, so the header is the one dark strip above the white doors. */
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-counter text-paper">
+    <header className="on-dark sticky top-0 z-50 border-b-2 border-ink bg-night text-white">
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href="/" className="flex shrink-0 items-center" aria-label="Kubin Automotive Service, home">
           <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} priority className="h-10 w-auto lg:h-12" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center xl:flex">
           {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="display whitespace-nowrap rounded-sm px-3 py-2 text-[1.2rem] tracking-wide text-paper/90 transition-colors hover:bg-white/10 hover:text-gold-light"
-            >
+            <Link key={item.href} href={item.href} className="tag whitespace-nowrap rounded-full px-3.5 py-2.5 text-[0.74rem] text-white/85 transition-colors hover:bg-white hover:text-ink">
               {item.label}
             </Link>
           ))}
@@ -25,10 +22,10 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-3">
           <a href={SITE.phoneHref} className="hidden whitespace-nowrap sm:flex sm:flex-col sm:items-end sm:leading-none">
-            <span className="label text-[0.62rem] text-silver">Call the shop</span>
-            <span className="display mt-1 text-[1.55rem] text-gold">{SITE.phone}</span>
+            <span className="tag text-[0.6rem] text-silver">Call the shop</span>
+            <span className="mt-1 font-display text-[1.35rem] font-extrabold tracking-tight text-gold">{SITE.phone}</span>
           </a>
-          <Link href="/contact" className="btn btn-gold hidden !min-h-11 !px-4 !text-[1.15rem] 2xl:inline-flex">
+          <Link href="/contact" className="btn btn-yellow hidden !min-h-11 !px-5 !text-[0.98rem] 2xl:inline-flex">
             Request service
           </Link>
           <MobileMenu />

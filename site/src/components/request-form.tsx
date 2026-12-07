@@ -7,8 +7,7 @@ import { SITE } from "@/lib/site";
 
 const EXTRA = ["State inspection", "Other / not sure"];
 
-const input =
-  "mt-1.5 w-full border-0 border-b-2 border-ink/70 bg-white/60 px-3 py-2.5 font-[family-name:var(--font-type)] text-base text-ink placeholder:text-ink-soft/70 focus:border-pen focus:bg-white focus:outline-none";
+const input = "field mt-1.5";
 
 /**
  * Service request, laid out as the shop's own form.
@@ -37,9 +36,9 @@ export function RequestForm() {
 
   if (done) {
     return (
-      <div className="ticket-stack">
-        <div className="ticket paper p-6 text-center sm:p-10" role="status">
-          <span className="stamp stamp-lg">Preview only</span>
+      <div className="">
+        <div className="panel bg-door p-6 text-center sm:p-10" role="status">
+          <span className="tag tag-box text-sign bg-white">Preview only</span>
           <h2 className="mt-8 text-[clamp(2.2rem,6vw,3.6rem)]">Nothing was sent.</h2>
           <p className="mx-auto mt-4 max-w-md text-lg">
             This is a staging preview, so the form is not connected yet. On the live site this is where we confirm we got your request
@@ -47,11 +46,11 @@ export function RequestForm() {
           </p>
           <p className="mt-6">
             Need the shop now? Call{" "}
-            <a href={SITE.phoneHref} className="link-pen whitespace-nowrap">
+            <a href={SITE.phoneHref} className="link whitespace-nowrap">
               {SITE.phone}
             </a>
           </p>
-          <button type="button" className="btn btn-line mt-8 text-ink" onClick={() => setDone(false)}>
+          <button type="button" className="btn btn-white mt-8 text-ink" onClick={() => setDone(false)}>
             Back to the form
           </button>
         </div>
@@ -60,9 +59,9 @@ export function RequestForm() {
   }
 
   return (
-    <div className="ticket-stack">
+    <div className="">
       <form
-        className="ticket paper on-paper"
+        className="panel bg-door"
         noValidate={false}
         onSubmit={(e) => {
           e.preventDefault();
@@ -75,50 +74,50 @@ export function RequestForm() {
           window.scrollTo({ top: 0, behavior: "auto" });
         }}
       >
-        <div className="flex items-center justify-between gap-3 rounded-t-[3px] bg-counter px-5 py-4 text-paper sm:px-8">
-          <h2 className="text-[1.9rem] tracking-[0.06em]">Service request</h2>
-          <span className="typed rounded-sm bg-canary px-2 py-1 text-[0.7rem] font-bold text-ink">PREVIEW: DOES NOT SEND</span>
+        <div className="flex items-center justify-between gap-3 rounded-t-[3px] bg-night px-5 py-4 text-white sm:px-8">
+          <h2 className="text-[1.7rem]">Service request</h2>
+          <span className="rounded-sm bg-bollard px-2 py-1 text-[0.7rem] font-bold text-ink">PREVIEW: DOES NOT SEND</span>
         </div>
 
         <div className="space-y-8 px-5 py-7 sm:px-8">
           <fieldset>
-            <legend className="label text-stamp">1. Your information</legend>
+            <legend className="tag text-sign">1. Your information</legend>
             <div className="mt-3 grid gap-5 sm:grid-cols-2">
               <label className="block sm:col-span-2">
-                <span className="label text-[0.7rem]">Full name *</span>
+                <span className="tag text-[0.7rem]">Full name *</span>
                 <input className={input} name="name" autoComplete="name" required />
               </label>
               <label className="block">
-                <span className="label text-[0.7rem]">Phone *</span>
+                <span className="tag text-[0.7rem]">Phone *</span>
                 <input className={input} name="phone" type="tel" inputMode="tel" autoComplete="tel" required />
               </label>
               <label className="block">
-                <span className="label text-[0.7rem]">Email *</span>
+                <span className="tag text-[0.7rem]">Email *</span>
                 <input className={input} name="email" type="email" autoComplete="email" required />
               </label>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend className="label text-stamp">2. Your vehicle</legend>
+            <legend className="tag text-sign">2. Your vehicle</legend>
             <div className="mt-3 grid grid-cols-[6.5rem_1fr] gap-5 sm:grid-cols-[7rem_1fr_1fr]">
               <label className="block">
-                <span className="label text-[0.7rem]">Year *</span>
+                <span className="tag text-[0.7rem]">Year *</span>
                 <input className={input} name="year" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} required />
               </label>
               <label className="block">
-                <span className="label text-[0.7rem]">Make *</span>
+                <span className="tag text-[0.7rem]">Make *</span>
                 <input className={input} name="make" required />
               </label>
               <label className="col-span-2 block sm:col-span-1">
-                <span className="label text-[0.7rem]">Model *</span>
+                <span className="tag text-[0.7rem]">Model *</span>
                 <input className={input} name="model" required />
               </label>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend className="label text-stamp">3. Services needed * (tick all that apply)</legend>
+            <legend className="tag text-sign">3. Services needed * (tick all that apply)</legend>
             <div className="mt-3 grid gap-1.5 sm:grid-cols-2">
               {[...SERVICES.map((s) => s.name), ...EXTRA].map((name) => (
                 <button key={name} type="button" className="chip" aria-pressed={picked.includes(name)} onClick={() => toggle(name)}>
@@ -128,18 +127,18 @@ export function RequestForm() {
               ))}
             </div>
             {error && (
-              <p role="alert" className="typed mt-2 text-sm font-bold text-[#b3261e]">
+              <p role="alert" className="mt-2 text-sm font-bold text-[#b3261e]">
                 {error}
               </p>
             )}
           </fieldset>
 
           <fieldset>
-            <legend className="label text-stamp">4. Customer states</legend>
+            <legend className="tag text-sign">4. What is the vehicle doing?</legend>
             <label className="mt-3 block">
-              <span className="label text-[0.7rem]">What is it doing? (optional)</span>
+              <span className="tag text-[0.7rem]">What is it doing? (optional)</span>
               <textarea
-                className={`${input} pen min-h-28 !text-[1.5rem] leading-snug`}
+                className={`${input} min-h-28`}
                 name="details"
                 value={concern}
                 onChange={(e) => setConcern(e.target.value)}
@@ -148,7 +147,7 @@ export function RequestForm() {
             </label>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               {COMPLAINTS.slice(0, 5).map((c) => (
-                <button key={c.id} type="button" className="typed text-[0.78rem] text-pen underline underline-offset-2" onClick={() => setConcern(c.says)}>
+                <button key={c.id} type="button" className="text-[0.78rem] text-sign underline underline-offset-2" onClick={() => setConcern(c.says)}>
                   {c.chip}
                 </button>
               ))}
@@ -156,10 +155,10 @@ export function RequestForm() {
           </fieldset>
 
           <fieldset>
-            <legend className="label text-stamp">5. Best way to reach you *</legend>
+            <legend className="tag text-sign">5. Best way to reach you *</legend>
             <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
               {["Phone call", "Text message", "Email"].map((m, i) => (
-                <label key={m} className="typed flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.95rem]">
+                <label key={m} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.95rem]">
                   <input type="radio" name="reach" value={m} defaultChecked={i === 0} className="h-5 w-5 accent-[#1f3a8a]" />
                   {m}
                 </label>
@@ -171,7 +170,7 @@ export function RequestForm() {
             <button type="submit" className="btn btn-ink w-full sm:w-auto">
               Request service
             </button>
-            <p className="typed mt-4 text-[0.8rem] text-ink-soft">
+            <p className="mt-4 text-[0.8rem] text-ink-2">
               We will get back to you within one business day. No obligation, no upsells. Prefer to call? {SITE.phone}.
             </p>
           </div>

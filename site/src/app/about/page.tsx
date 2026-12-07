@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd, breadcrumbs } from "@/components/json-ld";
-import { Odometer } from "@/components/odometer";
 import { PageHead } from "@/components/page-head";
 import { SITE } from "@/lib/site";
 
@@ -33,7 +32,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbs([{ name: "Our Story", path: "/about" }])} />
       <PageHead
-        form="Form 03 · Shop history"
+        form="Our story · Since 1978"
         title={
           <>
             Three generations.
@@ -46,9 +45,9 @@ export default function AboutPage() {
       />
 
       {/* Where it started */}
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap grid gap-12 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-24">
-          <figure className="print tape mx-auto w-full max-w-[24rem] rotate-[-2deg] self-start">
+          <figure className="photo mx-auto w-full max-w-[24rem] rotate-[-2deg] self-start">
             <Image
               src="/photos/kubin-auto-business-open.jpg"
               alt="Newspaper clipping from The Eagle, Bryan-College Station, Tuesday July 4, 1978: two men in work shirts standing in front of the Kubin Automotive Service building"
@@ -57,10 +56,10 @@ export default function AboutPage() {
               priority
               sizes="(min-width: 1024px) 24rem, 88vw"
             />
-            <figcaption className="pen pt-2 text-center text-[1.4rem]">The Eagle. Tuesday, July 4, 1978.</figcaption>
+            <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] pt-2 text-center text-[1.4rem]">The Eagle. Tuesday, July 4, 1978.</figcaption>
           </figure>
           <div>
-            <p className="label text-stamp">Founded 1978</p>
+            <p className="tag text-sign">Founded 1978</p>
             <h2 className="mt-4 text-[clamp(2.8rem,7vw,5.5rem)]">Where it started</h2>
             <div className="mt-6 space-y-5 text-lg">
               <p>
@@ -79,7 +78,7 @@ export default function AboutPage() {
               </p>
               <p>
                 Today Kolton Kubin, Kent&rsquo;s son and the third generation, runs the shop. The equipment has been updated. The
-                methods have evolved. <span className="pen-underline pen-underline-blue font-semibold">The honesty has never changed.</span>
+                methods have evolved. <span className="underline decoration-sign decoration-4 underline-offset-4 underline decoration-sky decoration-4 underline-offset-4 font-semibold">The honesty has never changed.</span>
               </p>
             </div>
           </div>
@@ -87,25 +86,25 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline as a service history log */}
-      <section className="bg-counter-2 text-paper">
+      <section className="bg-night text-white">
         <div className="wrap py-16 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="label text-gold">Service history</p>
+              <p className="tag text-gold">Service history</p>
               <h2 className="mt-4 text-[clamp(2.8rem,7vw,5.5rem)]">On South College since</h2>
               <div className="mt-6">
-                <Odometer from={1900} to={SITE.founded} />
+                <p className="outline-type-light font-display text-[clamp(5rem,14vw,10rem)] font-extrabold leading-none tracking-[-0.04em] [font-stretch:76%]">{SITE.founded}</p>
               </div>
               <p className="mt-6 max-w-sm text-silver">
                 The Kubin name has stood for honest automotive care in Bryan, TX for nearly five decades.
               </p>
             </div>
-            <ol className="border-l-2 border-gold/60">
+            <ol className="border-l-2 border-bollard/60">
               {TIMELINE.map(([when, what]) => (
                 <li key={when} className="relative pb-10 pl-8 last:pb-0">
-                  <span aria-hidden className="absolute -left-[9px] top-2 h-4 w-4 rounded-full border-2 border-gold bg-counter-2" />
-                  <p className="display text-[3rem] text-gold">{when}</p>
-                  <p className="mt-2 max-w-xl text-lg text-paper/90">{what}</p>
+                  <span aria-hidden className="absolute -left-[9px] top-2 h-4 w-4 rounded-full border-2 border-bollard bg-night" />
+                  <p className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[3rem] text-gold">{when}</p>
+                  <p className="mt-2 max-w-xl text-lg text-white/90">{what}</p>
                 </li>
               ))}
             </ol>
@@ -114,10 +113,10 @@ export default function AboutPage() {
       </section>
 
       {/* The bays */}
-      <section className="paper on-paper">
+      <section className="bg-door">
         <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
           <div>
-            <p className="label text-stamp">The people</p>
+            <p className="tag text-sign">The people</p>
             <h2 className="mt-4 text-[clamp(2.8rem,7vw,5.5rem)]">The family behind the shop</h2>
             <p className="mt-6 text-lg">
               Three generations of mechanics. The vehicles change, the standard does not. Bryan customers have brought their cars and
@@ -129,32 +128,32 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[34rem] pb-16 pr-6">
-            <figure className="print tape rotate-[2deg]">
+            <figure className="photo rotate-[2deg]">
               <Image src="/photos/classic-truck.jpg" alt="Two classic Ford pickup trucks parked in the Kubin Automotive shop bays" width={750} height={537} sizes="(min-width: 1024px) 32rem, 88vw" />
-              <figcaption className="pen pt-2 text-center text-[1.35rem]">Two old Fords in the bays.</figcaption>
+              <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] pt-2 text-center text-[1.35rem]">Two old Fords in the bays.</figcaption>
             </figure>
-            <figure className="print absolute -bottom-2 right-0 w-[55%] rotate-[-5deg]">
+            <figure className="photo absolute -bottom-2 right-0 w-[55%] rotate-[-5deg]">
               <Image src="/photos/kubin-auto-sign.jpg" alt="Older film photo of two men under the maroon Kubin Automotive Service sign at 3515 S. College" width={750} height={533} sizes="18rem" />
-              <figcaption className="pen pt-1 text-center text-[1.1rem]">The old sign.</figcaption>
+              <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] pt-1 text-center text-[1.1rem]">The old sign.</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="paper on-paper border-t-2 border-dashed border-rule">
+      <section className="bg-door border-t-2 border-dashed border-ink/25">
         <div className="wrap py-16 lg:py-24">
-          <p className="label text-stamp">What we stand for</p>
+          <p className="tag text-sign">What we stand for</p>
           <h2 className="mt-4 max-w-4xl text-[clamp(2.8rem,7vw,5.5rem)]">These are not marketing words.</h2>
-          <p className="mt-5 max-w-2xl text-lg text-ink-soft">
+          <p className="mt-5 max-w-2xl text-lg text-ink-2">
             They are the standards Kolton and his team hold themselves to every single day.
           </p>
           <ul className="mt-10 grid gap-px border-2 border-ink bg-ink md:grid-cols-2">
             {VALUES.map(([t, b], i) => (
-              <li key={t} className="paper p-6 sm:p-8">
-                <span className="typed text-sm text-stamp">{String(i + 1).padStart(2, "0")}</span>
+              <li key={t} className="bg-door p-6 sm:p-8">
+                <span className="text-sm text-sign">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 text-[2.4rem]">{t}</h3>
-                <p className="mt-3 text-lg text-ink-soft">{b}</p>
+                <p className="mt-3 text-lg text-ink-2">{b}</p>
               </li>
             ))}
           </ul>
@@ -162,18 +161,18 @@ export default function AboutPage() {
       </section>
 
       {/* Community */}
-      <section className="bg-counter text-paper">
+      <section className="bg-night text-white">
         <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-24">
           <div>
-            <p className="label text-gold">Part of the community</p>
+            <p className="tag text-gold">Part of the community</p>
             <h2 className="mt-4 text-[clamp(2.8rem,7vw,5.5rem)]">Proud to serve the Brazos Valley</h2>
             <p className="mt-6 text-lg text-silver">
               Bryan and College Station are not just our market, they are our home. We have watched this community grow for nearly
               five decades and have serviced vehicles for students, families, and everyone in between.
             </p>
-            <p className="pen mt-6 text-[2rem] !text-gold-light">Family owned in Aggieland since 1978.</p>
+            <p className="font-display font-extrabold tracking-tight [font-stretch:82%] mt-6 text-[2rem] !text-gold-light">Family owned in Aggieland since 1978.</p>
           </div>
-          <figure className="print tape mx-auto w-full max-w-[34rem] rotate-[1.5deg]">
+          <figure className="photo mx-auto w-full max-w-[34rem] rotate-[1.5deg]">
             <Image
               src="/photos/kubin-sign-today.jpg"
               alt="The Kubin Automotive roadside sign: General Automotive Repair and Maintenance, Family Owned and Operated Since 1978"
@@ -181,7 +180,7 @@ export default function AboutPage() {
               height={520}
               sizes="(min-width: 1024px) 34rem, 88vw"
             />
-            <figcaption className="pen pt-2 text-center text-[1.35rem]">Family Owned &amp; Operated Since 1978.</figcaption>
+            <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] pt-2 text-center text-[1.35rem]">Family Owned &amp; Operated Since 1978.</figcaption>
           </figure>
         </div>
       </section>

@@ -28,36 +28,30 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="display flex h-11 items-center gap-2 rounded-sm border border-white/25 px-3 text-[1.15rem] tracking-wide text-paper"
+        className="tag flex h-11 items-center gap-2.5 rounded-full border-2 border-white px-4 text-[0.74rem] text-white"
       >
         <span aria-hidden className="flex w-5 flex-col gap-[5px]">
-          <span className={`h-0.5 bg-gold transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
-          <span className={`h-0.5 bg-gold transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 bg-gold transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+          <span className={`h-0.5 bg-bollard transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+          <span className={`h-0.5 bg-bollard transition-opacity ${open ? "opacity-0" : ""}`} />
+          <span className={`h-0.5 bg-bollard transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
         </span>
         {open ? "Close" : "Menu"}
       </button>
 
+      {/* No backdrop-filter anywhere above this panel: a filtered ancestor would trap the fixed panel (the v2 bug). */}
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-counter lg:top-[4.5rem]">
+        <div id="mobile-menu" className="ribs fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto text-ink lg:top-[4.5rem]">
           <nav aria-label="Mobile" className="wrap flex flex-col py-4">
-            {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact", label: "Request service" }, { href: "/careers", label: "Careers" }].map(
-              (item, i) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-white/10 py-3.5 text-paper"
-                >
-                  <span className="label w-6 text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="display text-[2rem]">{item.label}</span>
-                </Link>
-              ),
-            )}
-            <a href={SITE.phoneHref} className="btn btn-gold mt-6 w-full">
+            {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact", label: "Request service" }, { href: "/careers", label: "Careers" }].map((item, i) => (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b-2 border-ink py-3.5">
+                <span className="tag w-7 text-sign">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-[2rem] font-extrabold leading-none tracking-tight [font-stretch:78%]">{item.label}</span>
+              </Link>
+            ))}
+            <a href={SITE.phoneHref} className="btn btn-yellow mt-6 w-full">
               Call {SITE.phone}
             </a>
-            <p className="label mt-4 text-center text-silver">{SITE.hoursShort}</p>
+            <p className="tag mt-4 text-center text-ink-2">{SITE.hoursShort}</p>
           </nav>
         </div>
       )}

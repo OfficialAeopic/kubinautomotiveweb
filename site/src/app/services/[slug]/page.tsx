@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LiquidDistortion } from "@/components/effects/liquid-distortion";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,25 +35,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const next = SERVICES[(idx + 1) % SERVICES.length];
 
   const photo = (
-    <figure className={`print tape ${s.layout === "left" ? "rotate-[-1.4deg]" : "rotate-[1.4deg]"}`}>
-      <div className={`relative overflow-hidden bg-ink ${s.layout === "band" ? "aspect-[16/7]" : "aspect-[4/3]"}`}>
+    <figure className={`photo ${s.layout === "left" ? "rotate-[-1.4deg]" : "rotate-[1.4deg]"}`}>
+      {/* kit: liquid distortion. A soft ripple over the photo while the pointer is on it; still on touch and with reduced motion. */}
+      <LiquidDistortion strength={10} className={`relative overflow-hidden rounded-[0.6rem] bg-ink ${s.layout === "band" ? "aspect-[16/7]" : "aspect-[4/3]"}`}>
         <Image src={s.image} alt={s.alt} fill priority sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover" />
-      </div>
-      <figcaption className="pen px-1 pt-2 text-[1.5rem]">{s.aside}</figcaption>
+      </LiquidDistortion>
+      <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] px-1 pt-2 text-[1.5rem]">{s.aside}</figcaption>
     </figure>
   );
 
   const signs = (
     <div className="border-2 border-ink bg-white/55 p-5 sm:p-6">
-      <p className="label">Customer states</p>
+      <p className="tag">What drivers notice</p>
       <ul className="mt-3 space-y-2">
         {s.signs.map((x) => (
-          <li key={x} className="pen text-[1.6rem] leading-tight">
+          <li key={x} className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.6rem] leading-tight">
             &ldquo;{x}.&rdquo;
           </li>
         ))}
       </ul>
-      <p className="typed mt-4 text-[0.8rem] text-ink-soft">
+      <p className="mt-4 text-[0.8rem] text-ink-2">
         If any of that sounds familiar, call and tell us what you are seeing. We will explain it in plain words.
       </p>
     </div>
@@ -61,13 +63,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const lines = (
     <div>
       <div className="flex items-baseline justify-between border-b-2 border-ink pb-2">
-        <p className="label">What this covers</p>
-        <p className="typed text-sm text-stamp">Line {s.no}</p>
+        <p className="tag">What this covers</p>
+        <p className="text-sm text-sign">Service {s.no}</p>
       </div>
       <ol>
         {s.items.map((it, i) => (
-          <li key={it} className="grid grid-cols-[2.25rem_1fr] items-baseline border-b border-rule py-3">
-            <span className="typed text-sm text-ink-soft">{i + 1}.</span>
+          <li key={it} className="grid grid-cols-[2.25rem_1fr] items-baseline border-b border-ink/25 py-3">
+            <span className="text-sm text-ink-2">{i + 1}.</span>
             <span className="text-lg font-medium">{it}</span>
           </li>
         ))}
@@ -99,13 +101,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       />
       <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }])} />
       <PageHead
-        form={`Line ${s.no} · ${s.name}`}
+        form={`Service ${s.no} · ${s.name}`}
         title={s.headline}
         lede={s.lede}
         crumbs={[{ name: "Services", path: "/services" }, { name: s.name }]}
       />
 
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap py-16 lg:py-24">
           {s.layout === "band" ? (
             <div className="space-y-12">
@@ -129,12 +131,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
           )}
 
-          <div className="mt-16 grid gap-6 border-t-2 border-dashed border-rule pt-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="mt-16 grid gap-6 border-t-2 border-dashed border-ink/25 pt-10 md:grid-cols-[1fr_auto] md:items-center">
             <div className="flex flex-wrap items-center gap-6">
-              <span className="stamp stamp-lg">You approve first</span>
+              <span className="tag tag-box text-sign bg-white">You approve first</span>
               <p className="max-w-lg text-lg">
                 We inspect first, then we explain what we found and what it will cost. You approve before any work begins.{" "}
-                <Link href="/estimates" className="link-pen">
+                <Link href="/estimates" className="link">
                   How estimates work
                 </Link>
               </p>
@@ -146,27 +148,27 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <section className="bg-counter-2 text-paper">
+      <section className="bg-night text-white">
         <div className="wrap py-14 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(2rem,5vw,3.4rem)]">Other lines on the order</h2>
-            <Link href={`/services/${next.slug}`} className="label text-gold hover:text-gold-light">
+            <h2 className="text-[clamp(2rem,5vw,3.4rem)]">Other services</h2>
+            <Link href={`/services/${next.slug}`} className="tag text-gold hover:text-gold-light">
               Next: {next.name} →
             </Link>
           </div>
           <ul className="mt-8 grid gap-px overflow-hidden rounded-sm bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`/services/${o.slug}`} className="flex h-full flex-col bg-counter-2 p-5 transition-colors hover:bg-counter-3">
-                  <span className="typed text-xs text-gold">{o.no}</span>
-                  <span className="display mt-1 text-[1.7rem]">{o.name}</span>
+                <Link href={`/services/${o.slug}`} className="flex h-full flex-col bg-night p-5 transition-colors hover:bg-night-2">
+                  <span className="text-xs text-gold">{o.no}</span>
+                  <span className="font-display font-extrabold tracking-tight [font-stretch:82%] mt-1 text-[1.7rem]">{o.name}</span>
                   <span className="mt-1 text-sm text-silver">{o.short}</span>
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/services" className="flex h-full flex-col justify-center bg-gold p-5 text-counter transition-colors hover:bg-gold-light">
-                <span className="display text-[1.7rem]">All services →</span>
+              <Link href="/services" className="flex h-full flex-col justify-center bg-bollard p-5 text-ink transition-colors hover:bg-gold-light">
+                <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.7rem]">All services →</span>
               </Link>
             </li>
           </ul>

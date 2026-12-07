@@ -1,0 +1,88 @@
+/* Liquid button. Set colours on the button or a wrapper; size it with padding or your own classes. */
+.fx-lb {
+  --lb-bg: var(--fx-surface, #16181d);
+  --lb-ink: #fff;
+  --lb-fill: var(--fx-accent, #5b8def);
+  --lb-on-fill: var(--fx-on-accent, #0b0c0f);
+  --lb-radius: 999px;
+  --lb-speed: 0.55s;
+  /* How far the fill can travel: at least the button's diagonal. 26em covers a button about 25em wide. */
+  --lb-reach: 26em;
+  --lb-x: 50%;
+  --lb-y: 50%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--lb-radius);
+  background: var(--lb-bg);
+  color: var(--lb-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color calc(var(--lb-speed) * 0.6) ease;
+}
+.fx-lb__pool {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+/* Each blob is a circle centred on the entry point. Its radius (--lb-reach) must be at least the button's diagonal. */
+.fx-lb__blob {
+  position: absolute;
+  left: var(--lb-x);
+  top: var(--lb-y);
+  width: calc(var(--lb-reach) * 2);
+  height: calc(var(--lb-reach) * 2);
+  margin: calc(var(--lb-reach) * -1) 0 0 calc(var(--lb-reach) * -1);
+  border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+  background: var(--lb-fill);
+  transform: scale(0);
+  transition: transform var(--lb-speed) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.fx-lb__blob--lag {
+  opacity: 0.45;
+  border-radius: 54% 46% 44% 56% / 46% 56% 44% 54%;
+  transition-duration: calc(var(--lb-speed) * 1.5);
+}
+.fx-lb__label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+@media (hover: hover) {
+  .fx-lb:hover {
+    color: var(--lb-on-fill);
+  }
+  .fx-lb:hover .fx-lb__blob {
+    transform: scale(1);
+    animation: fx-lb-wobble 2.4s ease-in-out infinite alternate;
+  }
+}
+.fx-lb:focus-visible,
+.fx-lb:active {
+  color: var(--lb-on-fill);
+}
+.fx-lb:focus-visible .fx-lb__blob,
+.fx-lb:active .fx-lb__blob {
+  transform: scale(1);
+}
+@keyframes fx-lb-wobble {
+  to {
+    border-radius: 52% 48% 46% 54% / 44% 54% 46% 56%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-lb,
+  .fx-lb__blob {
+    transition: none;
+  }
+  .fx-lb:hover .fx-lb__blob {
+    animation: none;
+  }
+}

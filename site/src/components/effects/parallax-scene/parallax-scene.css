@@ -1,0 +1,38 @@
+.fx-ps-root {
+  --mx: 0;
+  --my: 0;
+  --sy: 0;
+  --ps-shift-x: 26px;
+  --ps-shift-y: 16px;
+  --ps-scroll: 140px;
+  --ps-tilt: 1.6deg;
+  position: relative;
+  perspective: 1200px;
+}
+.fx-ps-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * var(--ps-tilt))) rotateX(calc(var(--my) * var(--ps-tilt) * -1));
+  pointer-events: none;
+}
+.fx-ps-layer {
+  position: absolute;
+  inset: 0;
+  /* --z is the layer's depth: negative is far (moves less, lags), positive is near. */
+  transform: translate3d(
+    calc(var(--mx) * var(--z) * var(--ps-shift-x) * -1),
+    calc(var(--my) * var(--z) * var(--ps-shift-y) * -1 + var(--sy) * var(--z) * var(--ps-scroll) * -1),
+    0
+  );
+  will-change: transform;
+}
+.fx-ps-content {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-ps-scene,
+  .fx-ps-layer {
+    transform: none !important;
+  }
+}

@@ -1,12 +1,12 @@
 {
   "name": "kubin-automotive-website-v2",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Kubin Automotive Service — marketing website v2 (redesign). Aeopic LLC.",
+  "description": "Kubin Automotive Service — marketing website v3 (redesign, \"The Bay Door\"). Aeopic LLC.",
   "scripts": {
-    "dev": "velite --watch & next dev --port 3085",
+    "dev": "velite --watch & next dev --port 3086",
     "build": "velite --strict && next build",
-    "start": "next start --port 3085",
+    "start": "next start --port 3086",
     "typecheck": "tsc --noEmit",
     "velite": "velite --strict"
   },

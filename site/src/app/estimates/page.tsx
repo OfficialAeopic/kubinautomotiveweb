@@ -28,7 +28,7 @@ export default function EstimatesPage() {
     <>
       <JsonLd data={breadcrumbs([{ name: "Estimates", path: "/estimates" }])} />
       <PageHead
-        form="Form 04 · Estimate and approval"
+        form="Estimates · You approve first"
         title={
           <>
             No surprises <span className="text-gold">on your bill.</span>
@@ -38,19 +38,19 @@ export default function EstimatesPage() {
         crumbs={[{ name: "Estimates" }]}
       />
 
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap py-16 lg:py-24">
           <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
             <div>
-              <p className="label text-stamp">How it works here</p>
-              <h2 className="mt-4 text-[clamp(2.6rem,6.5vw,5rem)]">Four lines, in this order</h2>
+              <p className="tag text-sign">How it works here</p>
+              <h2 className="mt-4 text-[clamp(2.6rem,6.5vw,5rem)]">Four steps, in this order</h2>
               <ol className="mt-8 border-t-2 border-ink">
                 {STEPS.map(([t, b], i) => (
-                  <li key={t} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b border-rule py-6">
-                    <span className="display text-[3.4rem] leading-none text-stamp">{i + 1}</span>
+                  <li key={t} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b border-ink/25 py-6">
+                    <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[3.4rem] leading-none text-sign">{i + 1}</span>
                     <div>
                       <h3 className="text-[clamp(1.8rem,4vw,2.6rem)]">{t}</h3>
-                      <p className="mt-2 text-lg text-ink-soft">{b}</p>
+                      <p className="mt-2 text-lg text-ink-2">{b}</p>
                     </div>
                   </li>
                 ))}
@@ -58,51 +58,51 @@ export default function EstimatesPage() {
             </div>
 
             <aside className="self-start lg:sticky lg:top-28">
-              <div className="ticket-stack">
-                <div className="ticket paper p-6 sm:p-8">
-                  <p className="label">Estimate</p>
-                  <div className="ruled mt-3">
+              <div className="">
+                <div className="panel bg-door p-6 sm:p-8">
+                  <p className="tag">Estimate</p>
+                  <div className="mt-3">
                     <p className="flex items-baseline justify-between py-2">
-                      <span className="typed text-sm">Hidden fees</span>
-                      <span className="pen text-[1.6rem]">none</span>
+                      <span className="text-sm">Hidden fees</span>
+                      <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.6rem]">none</span>
                     </p>
                     <p className="flex items-baseline justify-between py-2">
-                      <span className="typed text-sm">Unnecessary repairs</span>
-                      <span className="pen text-[1.6rem]">none</span>
+                      <span className="text-sm">Unnecessary repairs</span>
+                      <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.6rem]">none</span>
                     </p>
                     <p className="flex items-baseline justify-between py-2">
-                      <span className="typed text-sm">Sales quotas</span>
-                      <span className="pen text-[1.6rem]">none</span>
+                      <span className="text-sm">Sales quotas</span>
+                      <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.6rem]">none</span>
                     </p>
                     <p className="flex items-baseline justify-between py-2">
-                      <span className="typed text-sm">Pressure</span>
-                      <span className="pen text-[1.6rem]">none</span>
+                      <span className="text-sm">Pressure</span>
+                      <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.6rem]">none</span>
                     </p>
                   </div>
                   <div className="mt-6 flex items-center justify-between gap-4">
-                    <p className="typed text-sm">Authorized by:</p>
-                    <span className="stamp">You approve first</span>
+                    <p className="text-sm">Authorized by:</p>
+                    <span className="tag tag-box text-sign bg-white">You approve first</span>
                   </div>
-                  <p className="pen mt-6 border-b border-rule pb-1 text-[1.7rem]">you, the customer</p>
+                  <p className="font-display font-extrabold tracking-tight [font-stretch:82%] mt-6 border-b border-ink/25 pb-1 text-[1.7rem]">you, the customer</p>
                 </div>
               </div>
             </aside>
           </div>
 
           <div className="mt-20 grid gap-px border-2 border-ink bg-ink md:grid-cols-3">
-            <div className="paper p-6 sm:p-8">
+            <div className="bg-door p-6 sm:p-8">
               <h3 className="text-[2rem]">If it is not necessary</h3>
-              <p className="mt-3 text-ink-soft">If a repair is not necessary, we will tell you that too.</p>
+              <p className="mt-3 text-ink-2">If a repair is not necessary, we will tell you that too.</p>
             </div>
-            <div className="paper p-6 sm:p-8">
+            <div className="bg-door p-6 sm:p-8">
               <h3 className="text-[2rem]">If something is not right</h3>
-              <p className="mt-3 text-ink-soft">We stand behind every repair. If something is not right, we make it right.</p>
+              <p className="mt-3 text-ink-2">We stand behind every repair. If something is not right, we make it right.</p>
             </div>
-            <div className="paper p-6 sm:p-8">
+            <div className="bg-door p-6 sm:p-8">
               <h3 className="text-[2rem]">Prices and payment</h3>
-              <p className="mt-3 text-ink-soft">
+              <p className="mt-3 text-ink-2">
                 Every car is different, so we do not post prices. For a price on your vehicle, or a question about payment, call{" "}
-                <a href={SITE.phoneHref} className="link-pen whitespace-nowrap">
+                <a href={SITE.phoneHref} className="link whitespace-nowrap">
                   {SITE.phone}
                 </a>{" "}
                 or ask at the counter.
@@ -113,7 +113,7 @@ export default function EstimatesPage() {
           <p className="mt-10 max-w-3xl text-lg">
             No sales quotas, no upsell bonuses. The Kubin family runs the shop the same way they always have: do the job right and send
             you home.{" "}
-            <Link href="/about" className="link-pen">
+            <Link href="/about" className="link">
               Read our story
             </Link>
           </p>

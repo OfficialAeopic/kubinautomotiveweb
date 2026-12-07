@@ -37,7 +37,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <JsonLd data={breadcrumbs([{ name: "Find Us", path: "/service-area" }, { name: a.name, path: `/service-area/${a.slug}` }])} />
       <PageHead form={`Service area · ${a.name}, Texas`} title={a.headline} crumbs={[{ name: "Find Us", path: "/service-area" }, { name: a.name }]} />
 
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className={`wrap grid gap-12 py-16 lg:gap-20 lg:py-24 ${isBryan ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
           <div className={isBryan ? "" : "lg:order-2"}>
             <div className="space-y-5 text-xl">
@@ -45,22 +45,22 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <p className="pen mt-8 text-[2.2rem] leading-tight">{a.note}</p>
+            <p className="font-display font-extrabold tracking-tight [font-stretch:82%] mt-8 text-[2.2rem] leading-tight">{a.note}</p>
           </div>
           <div className="self-start border-2 border-ink bg-white/55 p-6 sm:p-8">
-            <p className="label text-stamp">Directions</p>
+            <p className="tag text-sign">Directions</p>
             <h2 className="mt-3 text-[clamp(2rem,4.5vw,3rem)]">{a.getting.title}</h2>
             <p className="mt-4 text-lg">{a.getting.body}</p>
-            <div className="ruled mt-6 border-t border-rule">
+            <div className="mt-6 border-t border-ink/25">
               <p className="flex justify-between gap-4 py-2">
-                <span className="label">Shop</span>
-                <span className="typed text-right text-sm">
+                <span className="tag">Shop</span>
+                <span className="text-right text-sm">
                   {SITE.street}, {SITE.city}, {SITE.state}
                 </span>
               </p>
               <p className="flex justify-between gap-4 py-2">
-                <span className="label">Hours</span>
-                <span className="typed text-right text-sm">{SITE.hoursShort}</span>
+                <span className="tag">Hours</span>
+                <span className="text-right text-sm">{SITE.hoursShort}</span>
               </p>
             </div>
             <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6 w-full sm:w-auto">
@@ -70,13 +70,13 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
       </section>
 
-      <section className={isBryan ? "bg-counter-2 text-paper" : "bg-[#070d15] text-paper"}>
+      <section className={isBryan ? "on-dark bg-night text-white" : "on-dark bg-ink text-white"}>
         <div className="wrap py-16 lg:py-24">
-          <p className="label text-gold">Who comes in from {a.name}</p>
+          <p className="tag text-gold">Who comes in from {a.name}</p>
           <ul className={`mt-8 grid gap-px bg-white/15 ${isBryan ? "md:grid-cols-3" : "md:grid-cols-1"}`}>
             {a.who.map((w, i) => (
-              <li key={w.title} className={`${isBryan ? "bg-counter-2" : "bg-[#070d15] md:grid md:grid-cols-[4rem_1fr_1.5fr] md:items-baseline md:gap-8"} p-6 sm:p-8`}>
-                <span className="typed text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
+              <li key={w.title} className={`${isBryan ? "bg-night" : "bg-ink md:grid md:grid-cols-[4rem_1fr_1.5fr] md:items-baseline md:gap-8"} p-6 sm:p-8`}>
+                <span className="text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="mt-2 text-[clamp(1.9rem,4vw,2.8rem)]">{w.title}</h2>
                 <p className="mt-3 text-lg text-silver">{w.body}</p>
               </li>
@@ -85,15 +85,15 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
       </section>
 
-      <section className="paper on-paper">
+      <section className="bg-door">
         <div className="wrap py-16 lg:py-24">
-          <p className="label text-stamp">Work performed for {a.name} drivers</p>
+          <p className="tag text-sign">Work performed for {a.name} drivers</p>
           <ul className="mt-6 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-12">
             {SERVICES.map((s) => (
-              <li key={s.slug} className="border-b border-rule">
-                <Link href={`/services/${s.slug}`} className="flex items-baseline justify-between gap-4 py-3.5 hover:text-pen">
-                  <span className="display text-[1.8rem]">{s.name}</span>
-                  <span className="typed text-xs text-stamp">{s.no}</span>
+              <li key={s.slug} className="border-b border-ink/25">
+                <Link href={`/services/${s.slug}`} className="flex items-baseline justify-between gap-4 py-3.5 hover:text-sign">
+                  <span className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[1.8rem]">{s.name}</span>
+                  <span className="text-xs text-sign">{s.no}</span>
                 </Link>
               </li>
             ))}
@@ -101,11 +101,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           {other && (
             <p className="mt-10 text-lg">
               Also see:{" "}
-              <Link href={`/service-area/${other.slug}`} className="link-pen">
+              <Link href={`/service-area/${other.slug}`} className="link">
                 auto repair for {other.name} drivers
               </Link>{" "}
               and{" "}
-              <Link href="/service-area" className="link-pen">
+              <Link href="/service-area" className="link">
                 location and hours
               </Link>
               .

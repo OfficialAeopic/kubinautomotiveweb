@@ -22,16 +22,16 @@ export default function ServiceAreaPage() {
       <JsonLd data={LOCAL_BUSINESS} />
       <JsonLd data={breadcrumbs([{ name: "Find Us", path: "/service-area" }])} />
       <PageHead
-        form="Form 06 · Location and hours"
+        form="Find us · Location and hours"
         title="Same address on S. College since 1978"
         lede="We are not hard to find, and we are never hard to reach. Bryan, College Station, campus-area drivers and the whole Brazos Valley."
         crumbs={[{ name: "Find Us" }]}
       />
 
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-24">
           <div>
-            <figure className="print tape rotate-[-1.5deg]">
+            <figure className="photo rotate-[-1.5deg]">
               <Image
                 src="/photos/kubin-auto-sign.jpg"
                 alt="Older film photo of two men under the maroon Kubin Automotive Service sign at 3515 S. College"
@@ -40,21 +40,21 @@ export default function ServiceAreaPage() {
                 priority
                 sizes="(min-width: 1024px) 36rem, 88vw"
               />
-              <figcaption className="pen pt-2 text-center text-[1.4rem]">Same address, same family. South College Avenue since 1978.</figcaption>
+              <figcaption className="font-display font-extrabold tracking-tight [font-stretch:82%] pt-2 text-center text-[1.4rem]">Same address, same family. South College Avenue since 1978.</figcaption>
             </figure>
             <dl className="mt-10 border-t-2 border-ink">
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-rule py-4">
-                <dt className="label pt-1">Shop</dt>
+              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-ink/25 py-4">
+                <dt className="tag pt-1">Shop</dt>
                 <dd className="text-lg">
                   {SITE.name}
                   <br />
                   {SITE.street}, {SITE.city}, {SITE.state} {SITE.zip}
                   <br />
-                  <span className="text-ink-soft">Parking in front of the shop.</span>
+                  <span className="text-ink-2">Parking in front of the shop.</span>
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-rule py-4">
-                <dt className="label pt-1">Hours</dt>
+              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-ink/25 py-4">
+                <dt className="tag pt-1">Hours</dt>
                 <dd className="text-lg">
                   <table className="w-full max-w-xs">
                     <tbody>
@@ -75,10 +75,10 @@ export default function ServiceAreaPage() {
                   <OpenNow className="mt-3 text-ink" />
                 </dd>
               </div>
-              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-rule py-4">
-                <dt className="label pt-1">Phone</dt>
+              <div className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-ink/25 py-4">
+                <dt className="tag pt-1">Phone</dt>
                 <dd>
-                  <a href={SITE.phoneHref} className="display text-[2.6rem] text-pen underline decoration-gold decoration-4 underline-offset-4">
+                  <a href={SITE.phoneHref} className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[2.6rem] text-sign underline decoration-sign decoration-4 underline-offset-4">
                     {SITE.phone}
                   </a>
                 </dd>
@@ -89,7 +89,7 @@ export default function ServiceAreaPage() {
             <MapReveal />
             <p className="text-lg">
               Walk-ins are welcome. If you prefer to plan ahead,{" "}
-              <Link href="/contact" className="link-pen">
+              <Link href="/contact" className="link">
                 send a service request
               </Link>{" "}
               or call us to confirm availability.
@@ -98,17 +98,17 @@ export default function ServiceAreaPage() {
         </div>
       </section>
 
-      <section className="bg-counter-2 text-paper">
+      <section className="bg-night text-white">
         <div className="wrap py-16 lg:py-24">
-          <p className="label text-gold">Who we see across the counter</p>
+          <p className="tag text-gold">Who we see in the shop</p>
           <h2 className="mt-4 text-[clamp(2.8rem,7vw,5.5rem)]">Bryan, College Station and the Brazos Valley</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {AREAS.map((a) => (
-              <Link key={a.slug} href={`/service-area/${a.slug}`} className="group block border border-white/20 p-6 transition-colors hover:border-gold hover:bg-counter-3 sm:p-8">
-                <p className="label text-gold">{a.kicker}</p>
+              <Link key={a.slug} href={`/service-area/${a.slug}`} className="group block border border-white/20 p-6 transition-colors hover:border-bollard hover:bg-night-2 sm:p-8">
+                <p className="tag text-gold">{a.kicker}</p>
                 <h3 className="mt-3 text-[clamp(2.4rem,6vw,4rem)] group-hover:text-gold-light">{a.name}</h3>
                 <p className="mt-3 text-silver">{a.intro[0]}</p>
-                <p className="display mt-5 text-xl text-gold">Auto repair for {a.name} drivers →</p>
+                <p className="font-display font-extrabold tracking-tight [font-stretch:82%] mt-5 text-xl text-gold">Auto repair for {a.name} drivers →</p>
               </Link>
             ))}
           </div>

@@ -34,12 +34,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     <>
       <JsonLd data={breadcrumbs([{ name: "Shop Notes", path: "/blog" }, { name: CATEGORY_LABELS[category], path: `/blog/category/${category}` }])} />
       <PageHead
-        form="Shop notes · Filed under"
+        form="Shop notes · Category"
         title={CATEGORY_LABELS[category]}
         lede={CATEGORY_BLURBS[category]}
         crumbs={[{ name: "Shop Notes", path: "/blog" }, { name: CATEGORY_LABELS[category] }]}
       />
-      <section className="paper on-paper perf-top">
+      <section className="bg-door">
         <div className="wrap py-16 lg:py-24">
           <nav aria-label="Categories" className="flex flex-wrap gap-2">
             <Link href="/blog" className="chip">
@@ -60,11 +60,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               ))}
             </div>
           ) : (
-            <div className="mt-12 max-w-2xl border-2 border-dashed border-rule p-8">
-              <p className="pen text-[2rem] leading-tight">Nothing filed here yet.</p>
+            <div className="mt-12 max-w-2xl border-2 border-dashed border-ink/25 p-8">
+              <p className="font-display font-extrabold tracking-tight [font-stretch:82%] text-[2rem] leading-tight">Nothing here yet.</p>
               <p className="mt-3 text-lg">
                 We add notes as the seasons change.{" "}
-                <Link href="/blog" className="link-pen">
+                <Link href="/blog" className="link">
                   See all shop notes
                 </Link>
                 , or call us with your question.
