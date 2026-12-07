@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { CallBarShell } from "./call-bar-shell";
 
 /** Phone-first: a fixed call bar on small screens. Solid, no blur (a blurred bar would trap fixed children). */
 export function CallBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.35fr_1fr] gap-2 border-t-2 border-ink bg-door p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+    <CallBarShell className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.35fr_1fr] gap-2 border-t-2 border-ink bg-door p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
       <a href={SITE.phoneHref} className="btn btn-yellow !min-h-12 !px-2 !text-[1.02rem] !shadow-none">
         <PhoneIcon /> {SITE.phone}
       </a>
       <Link href="/contact" className="btn btn-white !min-h-12 !px-2 !text-[0.98rem] !shadow-none">
         Request service
       </Link>
-    </div>
+    </CallBarShell>
   );
 }
 

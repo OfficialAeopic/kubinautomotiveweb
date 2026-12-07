@@ -116,6 +116,14 @@
 .fx-br .fx-br-lit-img {
   filter: brightness(calc(var(--br-img-dim) + (1 - var(--br-img-dim)) * var(--br-on)));
 }
+/* A text-safe backing: put it on the box that holds copy. It sits above the beams, is nearly opaque
+   and feathers out through its shadow, so text keeps its contrast at every beam position and gain. */
+.fx-br .fx-br-safe {
+  --br-safe: color-mix(in srgb, var(--br-dark) calc(var(--br-safe-alpha, 0.93) * 100%), transparent);
+  background: var(--br-safe);
+  box-shadow: 0 0 2.2rem 1.6rem var(--br-safe);
+  border-radius: 1.25rem;
+}
 /* The optional high-beam switch. Position and colours are the caller's. */
 .fx-br__high {
   position: absolute;

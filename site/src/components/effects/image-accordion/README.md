@@ -40,6 +40,7 @@ Reduced motion: panels switch instantly. No script: the first panel is open and 
 
 - Accordion pattern: each title is a `<button>` inside a heading, with `aria-expanded` and `aria-controls`; each body is tied to its button with `aria-controls` (no extra landmark, so it never clashes with page regions).
 - Arrow keys, Home and End move between titles; Enter or Space opens.
+- The focus ring is two-tone (a light line inside a dark band: `--ia-ring`, `--ia-ring-backing`), so it passes 3:1 over any photograph.
 - Closed bodies are `visibility: hidden`, so their links are out of the tab order and hidden from screen readers until opened.
 - Pictures are decorative (`aria-hidden` wrapper); put meaning in the title and body. A dark scrim keeps text contrast above 4.5:1 over any picture.
 
