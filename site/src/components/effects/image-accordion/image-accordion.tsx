@@ -118,7 +118,7 @@ export function ImageAccordion({
                   <span className={"fx-ia-sign"} aria-hidden="true" />
                 </button>
               </Heading>
-              <div id={regionId} aria-labelledby={buttonId} className={"fx-ia-region"}>
+              <div id={regionId} role="region" aria-labelledby={buttonId} className={"fx-ia-region"}>
                 <div className={"fx-ia-clip"}>
                   <div className={"fx-ia-body"}>{item.body}</div>
                 </div>

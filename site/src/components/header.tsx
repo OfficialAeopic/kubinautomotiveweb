@@ -9,7 +9,7 @@ export function Header() {
     <header className="on-dark sticky top-0 z-50 border-b-2 border-ink bg-night text-white">
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <Link href="/" className="flex shrink-0 items-center" aria-label="Kubin Automotive Service, home">
-          <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} priority className="h-10 w-auto lg:h-12" />
+          <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} priority sizes="(min-width: 1024px) 124px, 103px" className="h-10 w-auto lg:h-12" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center xl:flex">

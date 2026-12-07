@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="on-dark border-t-2 border-ink bg-night text-silver">
       <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div>
-          <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} className="h-14 w-auto" />
+          <Image src="/kubin-logo.png" alt="Kubin Automotive" width={720} height={281} sizes="144px" className="h-14 w-auto" />
           <p className="mt-5 max-w-xs font-display text-[1.5rem] font-extrabold leading-[1.05] tracking-tight text-white [font-stretch:80%]">{SITE.rule}</p>
           <p className="mt-4 text-sm">Family owned and operated on South College Avenue since {SITE.founded}.</p>
         </div>

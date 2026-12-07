@@ -23,10 +23,12 @@ export function Hero() {
       highBeamLabel="High beams"
       highBeamClassName="tag bottom-4 right-4 min-h-11 rounded-full border-2 border-white/45 bg-night/70 px-4 text-white backdrop-blur-sm hover:border-bollard sm:bottom-6 sm:right-6"
     >
-      {/* The year, ghosted on the back wall. */}
-      <span aria-hidden className="fx-br-lit outline-type-light pointer-events-none absolute right-[-3vw] top-[2%] -z-10 select-none font-display text-[clamp(8rem,27vw,24rem)] font-extrabold leading-none tracking-[-0.05em] [font-stretch:76%]">
-        {SITE.founded}
-      </span>
+      {/* The year, ghosted on the back wall. Generated content: decoration, never the page's largest paint. */}
+      <span
+        aria-hidden
+        data-year={SITE.founded}
+        className="fx-br-lit outline-type-light pointer-events-none absolute right-[-3vw] top-[2%] -z-10 select-none font-display text-[clamp(8rem,27vw,24rem)] font-extrabold leading-none tracking-[-0.05em] [font-stretch:76%] before:content-[attr(data-year)]"
+      />
 
       <div className="relative">
         <p className="fx-br-lit tag tag-box border-white/50 text-bollard">

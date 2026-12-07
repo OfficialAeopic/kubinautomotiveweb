@@ -17,8 +17,8 @@ export function PostCard({ post, lead = false }: { post: Post; lead?: boolean })
         </Link>
       </h2>
       <p className={`mt-4 text-ink-2 ${lead ? "text-xl" : ""}`}>{post.description}</p>
-      <Link href={post.permalink} className="link mt-5 inline-block" aria-label={`Read: ${post.title}`}>
-        Read the note →
+      <Link href={post.permalink} className="link mt-5 inline-block">
+        Read the note<span className="sr-only">: {post.title}</span> <span aria-hidden>→</span>
       </Link>
     </article>
   );
