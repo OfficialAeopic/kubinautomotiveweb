@@ -727,7 +727,7 @@
         } else {
           if (statusEl) {
             statusEl.textContent = data.error || 'Something went wrong. Please call us at (979) 779-7484.';
-            statusEl.className = 'form-status form-status--error';
+            statusEl.className = 'form-status error';
           }
           submitBtn.disabled = false;
           submitBtn.textContent = 'Request Service';
@@ -736,7 +736,7 @@
       .catch(function () {
         if (statusEl) {
           statusEl.textContent = 'Connection error. Please call us directly at (979) 779-7484.';
-          statusEl.className = 'form-status form-status--error';
+          statusEl.className = 'form-status error';
         }
         submitBtn.disabled = false;
         submitBtn.textContent = 'Request Service';

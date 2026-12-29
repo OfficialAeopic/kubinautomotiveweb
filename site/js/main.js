@@ -343,14 +343,12 @@
           showStatus('success', 'Thanks, we will reach out within 1 business day.');
         } else {
           openMailtoFallback();
-          contactForm.reset();
-          showStatus('success', 'Thanks, your email client just opened with the request. Send it to confirm, or call (979) 779-7484.');
+          showStatus('error', 'Your request was not sent. Please call (979) 779-7484, or send the email that just opened with your details.');
           console.warn('contact API returned non-success, used mailto fallback', data);
         }
       } catch (err) {
         openMailtoFallback();
-        contactForm.reset();
-        showStatus('success', 'Thanks, your email client just opened with the request. Send it to confirm, or call (979) 779-7484.');
+        showStatus('error', 'Your request was not sent. Please call (979) 779-7484, or send the email that just opened with your details.');
         console.warn('contact API errored, used mailto fallback', err);
       } finally {
         submitBtn.classList.remove('loading');

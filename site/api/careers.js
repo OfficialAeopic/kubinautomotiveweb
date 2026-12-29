@@ -85,7 +85,8 @@ export default async function handler(req, res) {
   const safeFilename = sanitizeFilename(filename);
 
   try {
-    await resend.emails.send({
+    // The SDK returns refusals in `error` instead of throwing.
+    const { data: sent, error: sendError } = await resend.emails.send({
       // IMPORTANT: The "from" domain (kubinautomotive.com) must be verified in
       // the Resend dashboard before this will send. Same requirement as contact.js.
       from: 'Kubin Automotive Website <noreply@kubinautomotive.com>',
@@ -159,6 +160,10 @@ export default async function handler(req, res) {
         </div>
       `
     });
+
+    if (sendError || !sent?.id) {
+      throw sendError || new Error('Resend returned no email id');
+    }
 
     return res.status(200).json({ success: true });
   } catch (error) {
