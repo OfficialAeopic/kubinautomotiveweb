@@ -90,7 +90,7 @@ export default async function handler(req, res) {
       // the Resend dashboard before this will send. Same requirement as contact.js.
       from: 'Kubin Automotive Website <noreply@kubinautomotive.com>',
       to: 'Kubin.Automotive@yahoo.com',
-      reply_to: email,
+      replyTo: email,
       subject: `New Job Application (General Technician) — ${name}`,
       attachments: [
         {

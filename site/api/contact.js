@@ -72,7 +72,7 @@ export default async function handler(req, res) {
       // the Resend dashboard before this will send. See README.md for instructions.
       from: 'Kubin Automotive Website <noreply@kubinautomotive.com>',
       to: 'Kubin.Automotive@yahoo.com',
-      reply_to: email,
+      replyTo: email,
       subject: subjectLine,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; color: #2c3e50;">
